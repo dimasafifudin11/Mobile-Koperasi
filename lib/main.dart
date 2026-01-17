@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'screens/login_page.dart';
+import 'package:google_fonts/google_fonts.dart'; // Pastikan ini ada
+import 'screens/intro/splash_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,8 +14,18 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Koperasi App',
-      theme: ThemeData(primarySwatch: Colors.green, useMaterial3: true),
-      home: const LoginPage(),
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF8F9FA),
+        primaryColor: const Color(0xFF0061F2),
+        // Ini yang bikin font jadi Poppins semua
+        textTheme: GoogleFonts.poppinsTextTheme(Theme.of(context).textTheme),
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF0061F2),
+          primary: const Color(0xFF0061F2),
+        ),
+      ),
+      home: const SplashScreen(),
     );
   }
 }
